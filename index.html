@@ -144,7 +144,7 @@ main>section{background:none}
 </style>
 </head>
 <body>
-<img id="site-watermark" src="watermark.png" alt="" aria-hidden="true">
+<img id="site-watermark" src="a/watermark.png" alt="" aria-hidden="true">
 <div id="opener">
   <video id="ov" muted playsinline preload="auto" aria-label="A feathered envelope opens and the invitation card rises out"></video>
   <p class="who">Mahima &amp; Kawalnain</p>
@@ -152,7 +152,7 @@ main>section{background:none}
 </div>
 <main>
 <section class="full" id="film">
-  <video src="savedate.mp4" poster="poster.jpg" muted playsinline preload="auto"></video>
+  <video src="a/savedate.mp4" poster="a/poster.jpg" muted playsinline preload="auto"></video>
   <button class="pill" id="again" hidden>↻ Watch again</button>
 </section>
 <section class="full" data-slide="story" aria-label="Our Story: The world is so big, yet so small. We lived so close to each other, yet it took us so long to find each other, but indeed, at just the right time. From long drives to little adventures, we made a thousand memories, slowly turning two separate stories into one we couldn’t wait to keep writing. And somewhere along the way, we fell in love, got lost in each other, and found our path to the beginning of this beautiful new journey together."></section>
@@ -247,8 +247,13 @@ addEventListener('load',()=>Object.values(M).forEach(m=>m.layers.forEach(l=>new 
 <button id="musicBtn" type="button" aria-label="Play or pause Main Agar Kahoon" style="position:fixed;right:16px;bottom:18px;z-index:1000;border:1px solid #d8b879;border-radius:30px;background:#3a080d;color:#f6dfb2;padding:11px 16px;font:14px Georgia,serif;box-shadow:0 3px 14px #0008">♫ Play song</button>
 <video id="weddingSong" src="Main-Agar-Kahoon.mp4" preload="metadata" loop playsinline style="display:none"></video>
 <script>
-(()=>{const v=document.getElementById('weddingSong'),b=document.getElementById('musicBtn');if(!v||!b)return;
-b.addEventListener('click',async()=>{if(v.paused){try{await v.play();b.textContent='♫ Pause song';}catch(e){b.textContent='♫ Tap to play';}}else{v.pause();b.textContent='♫ Play song';}});
+(()=>{const v=document.getElementById('weddingSong'),b=document.getElementById('musicBtn'),opener=document.getElementById('opener');if(!v||!b)return;
+const playSong=()=>{const p=v.play();if(p&&p.then)p.then(()=>{b.textContent='♫ Pause song';}).catch(()=>{b.textContent='♫ Tap to play';});else b.textContent='♫ Pause song';};
+b.addEventListener('click',()=>{if(v.paused){playSong();}else{v.pause();b.textContent='♫ Play song';}});
+/* Start the song directly from the visitor's opening-slide tap (a user gesture). */
+if(opener)opener.addEventListener('click',()=>{if(v.paused)playSong();},{once:true});
+v.addEventListener('play',()=>{b.textContent='♫ Pause song';});
+v.addEventListener('pause',()=>{b.textContent='♫ Play song';});
 v.addEventListener('ended',()=>{b.textContent='♫ Play song';});
 })();
 </script>
